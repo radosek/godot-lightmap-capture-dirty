@@ -39,6 +39,7 @@ var samples: Dictionary = {}
 @onready var viewport_rid := get_viewport().get_viewport_rid()
 @onready var lightmap: LightmapGI = $LightmapGI
 @onready var things: Node3D = $Things
+@onready var number: Label = $CanvasLayer/Number
 @onready var label: Label = $CanvasLayer/Label
 
 
@@ -235,20 +236,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _run_label() -> void:
 	while true:
 		await _wait(0.5)
-		label.text = "\n".join([
-			"[1] [2] [3]  mode: %s" % MODE_NAMES[mode],
-			"[C]  things: %d     [S]  surfaces each: %d     probes: %s" % [count, surfaces, probe_source],
-			"",
-			"viewport render CPU  %.3f ms" % _median(samples["render_cpu_ms"]),
-			"frame setup CPU  %.3f ms" % _median(samples["setup_cpu_ms"]),
-			"sum  %.3f ms" % _median(samples["cpu_sum_ms"]),
-			"wall frame time  %.3f ms" % _median(samples["wall_ms"]),
-			"objects %d, draw calls %d" % [
-				_render_info(RenderingServer.VIEWPORT_RENDER_INFO_OBJECTS_IN_FRAME),
-				_render_info(RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME),
-			],
-			"(medians of the last 0.5 s)",
-		])
+		number.text = "%.2f ms" % _median(samples["render_cpu_ms"])
+		label.text = "viewport render CPU per frame\n%d objects, %d surfaces each\n%s" % [
+				count, surfaces, MODE_NAMES[mode]]
 		_clear_samples()
 
 #endregion

@@ -37,10 +37,30 @@ mesh = SubResource("BoxMesh_room")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Label" type="Label" parent="CanvasLayer"]
-offset_left = 12.0
+[node name="Number" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
 offset_top = 8.0
-offset_right = 700.0
+offset_right = 1130.0
+offset_bottom = 138.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 96
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 140.0
+offset_right = 1130.0
 offset_bottom = 260.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 28
+
+[node name="Keys" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 596.0
+offset_right = 1130.0
+offset_bottom = 636.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "1 GI dynamic    2 GI disabled    3 lightmap hidden    C count    S surfaces"

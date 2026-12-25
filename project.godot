@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 [display]
 
 window/size/resizable=false
+window/dpi/allow_hidpi=false
 window/vsync/vsync_mode=0
 
 [rendering]
