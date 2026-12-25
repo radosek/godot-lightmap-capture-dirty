@@ -214,7 +214,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key == null or not key.is_pressed() or key.is_echo():
 		return
-	match key.keycode:
+	match key.physical_keycode:
 		KEY_1:
 			_set_case(count, surfaces, Mode.DYNAMIC)
 		KEY_2:
